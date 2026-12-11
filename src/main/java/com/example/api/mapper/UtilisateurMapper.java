@@ -11,6 +11,7 @@ public class UtilisateurMapper {
                 utilisateur.getNom(),
                 utilisateur.getPrenom(),
                 utilisateur.getMail(),
+                utilisateur.getPassword(),
                 utilisateur.getUsername()
         );
     }
@@ -21,6 +22,7 @@ public class UtilisateurMapper {
         entity.setNom(dto.nom());
         entity.setPrenom(dto.prenom());
         entity.setMail(dto.mail());
+        entity.setPassword(dto.password());
         entity.setUsername(dto.username());
         return entity;
     }
