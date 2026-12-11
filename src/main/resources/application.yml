@@ -1,10 +1,13 @@
+server :
+  port : 8081
+
 spring:
   application:
     name: polytech
   datasource:
     url: jdbc:mariadb://localhost:3306/exemple
     username: root
-    password: password #ATTENTION TANGUY TON MDP EST api_rest
+    password: api_rest #ATTENTION TANGUY TON MDP EST api_rest
     driver-class-name: org.mariadb.jdbc.Driver
   jpa:
     properties:
