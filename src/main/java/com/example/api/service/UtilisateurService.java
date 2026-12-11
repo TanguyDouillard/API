@@ -17,6 +17,9 @@ public class UtilisateurService {
     }
 
     public Utilisateur create(Utilisateur utilisateur) {
+        if (utilisateur == null || utilisateur.getUsername() == null || utilisateur.getUsername().isBlank()) {
+            throw new BadRequestException("Le nom d'utilisateur est obligatoire");
+        }
         utilisateur.setId(null);
         return repository.save(utilisateur);
     }
@@ -30,6 +33,9 @@ public class UtilisateurService {
     }
 
     public Utilisateur update(Integer id, Utilisateur utilisateur) {
+        if (utilisateur == null || utilisateur.getUsername() == null || utilisateur.getUsername().isBlank()) {
+            throw new BadRequestException("Le nom d'utilisateur est obligatoire");
+        }
         if (!repository.existsById(id)) {
             throw new NotFoundException("Utilisateur introuvable avec l'id : " + id);
         }
