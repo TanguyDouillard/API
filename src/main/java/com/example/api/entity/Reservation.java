@@ -1,11 +1,24 @@
 package com.example.api.entity;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "reservation")
 public class Reservation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @ManyToOne
+    @JoinColumn(name = "utilisateur_id")
     private Utilisateur utilisateur;
+
+    @ManyToOne
+    @JoinColumn(name = "terrain_id")
     private Terrain terrain;
+
     private Integer reservation;
     private LocalDateTime dateDebut;
     private LocalDateTime dateFin;
@@ -61,5 +74,4 @@ public class Reservation {
     public void setDateFin(LocalDateTime dateFin) {
         this.dateFin = dateFin;
     }
-
 }

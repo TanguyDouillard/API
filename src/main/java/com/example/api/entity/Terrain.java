@@ -1,14 +1,22 @@
 package com.example.api.entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "terrain")
 public class Terrain {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
     private Integer quantite;
     private String nom;
-    private String descritpion;
+    private String description;
 
     // Constructeurs, Getters et Setters
 
-    public Terrain(){
+    public Terrain() {
     }
 
     public Integer getId() {
@@ -19,27 +27,27 @@ public class Terrain {
         this.id = id;
     }
 
-    public String getNom(){
+    public String getNom() {
         return nom;
     }
 
-    public void setNom(String nom){
+    public void setNom(String nom) {
         this.nom = nom;
     }
 
-    public String getDescription(){
-        return descritpion;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDescription(String descritpion){
-        this.descritpion = descritpion;
+    public void setDescription(String descritpion) {
+        this.description = descritpion;
     }
 
-    public Integer getQuantite(){
+    public Integer getQuantite() {
         return quantite;
     }
 
-    public void setQuantite(Integer quantite){
+    public void setQuantite(Integer quantite) {
         this.quantite = quantite;
     }
 }
