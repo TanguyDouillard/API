@@ -31,7 +31,7 @@ public class Terrain {
         return descritpion;
     }
 
-    public void setDescritpion(String descritpion){
+    public void setDescription(String descritpion){
         this.descritpion = descritpion;
     }
 

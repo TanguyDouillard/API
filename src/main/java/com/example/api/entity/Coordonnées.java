@@ -2,8 +2,8 @@ package com.example.api.entity;
 
 public class Coordonnées {
     private Integer id;
-    private String latitude;
-    private String longitude;
+    private Double latitude;
+    private Double longitude;
     private Integer terrainId;
 
     // Constructeurs, Getters et Setters
@@ -29,19 +29,19 @@ public class Coordonnées {
     }
 
 
-    public String getLatitude(){
+    public Double getLatitude(){
         return latitude;
     }
 
-    public void setLatitude(String latitude){
+    public void setLatitude(Double latitude){
         this.latitude = latitude;
     }
 
-    public String getLongitude(){
+    public Double getLongitude(){
         return longitude;
     }
 
-    public void setLongitude(String longitude){
+    public void setLongitude(Double longitude){
         this.longitude = longitude;
     }
 
