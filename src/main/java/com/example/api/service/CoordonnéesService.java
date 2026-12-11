@@ -1,9 +1,11 @@
 package com.example.api.service;
 
+import com.example.api.dto.CoordonnéesDTO;
 import com.example.api.entity.Coordonnées;
+import com.example.api.exception.*;
+import com.example.api.mapper.CoordonnéesMapper;
 import com.example.api.repository.CoordonnéesRepository;
 import org.springframework.stereotype.Service;
-import com.example.api.exception.*;
 
 import java.util.List;
 
@@ -12,36 +14,41 @@ public class CoordonnéesService {
 
     private final CoordonnéesRepository repository;
 
-    public CoordonnéesService(CoordonnéesRepository repository){
+    public CoordonnéesService(CoordonnéesRepository repository) {
         this.repository = repository;
     }
 
-    public Coordonnées create(Coordonnées coordonnées) {
+    public CoordonnéesDTO create(CoordonnéesDTO dto) {
+        Coordonnées coordonnées = CoordonnéesMapper.toEntity(dto);
         coordonnées.setId(null);
-        return repository.save(coordonnées);
+        return CoordonnéesMapper.toDTO(repository.save(coordonnées));
     }
 
-    public Coordonnées getById(Integer id){
-        return repository.findById(id).orElseThrow(() -> new NotFoundException("Terrain introuvable avec l'id : " + id));
+    public CoordonnéesDTO getById(Integer id) {
+        Coordonnées coordonnées = repository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Coordonnées introuvables avec l'id : " + id));
+        return CoordonnéesMapper.toDTO(coordonnées);
     }
 
-    public List<Coordonnées> getAll() {
-        return repository.findAll();
+    public List<CoordonnéesDTO> getAll() {
+        return repository.findAll().stream()
+                .map(CoordonnéesMapper::toDTO)
+                .toList();
     }
 
-    public Coordonnées update(Integer id, Coordonnées coordonnées) {
+    public CoordonnéesDTO update(Integer id, CoordonnéesDTO dto) {
         if (!repository.existsById(id)) {
-            throw new NotFoundException("Utilisateur introuvable avec l'id : " + id);
+            throw new NotFoundException("Coordonnées introuvables avec l'id : " + id);
         }
+        Coordonnées coordonnées = CoordonnéesMapper.toEntity(dto);
         coordonnées.setId(id);
-        return repository.save(coordonnées);
+        return CoordonnéesMapper.toDTO(repository.save(coordonnées));
     }
 
     public void delete(Integer id) {
         if (!repository.existsById(id)) {
-            throw new NotFoundException("Utilisateur introuvable avec l'id : " + id);
+            throw new NotFoundException("Coordonnées introuvables avec l'id : " + id);
         }
         repository.deleteById(id);
     }
-
 }
