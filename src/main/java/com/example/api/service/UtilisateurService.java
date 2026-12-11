@@ -1,5 +1,7 @@
 package com.example.api.service;
 
+import com.example.api.dto.UtilisateurDTO;
+import com.example.api.mapper.UtilisateurMapper;
 import com.example.api.entity.Utilisateur;
 import com.example.api.repository.UtilisateurRepository;
 import org.springframework.stereotype.Service;
@@ -16,31 +18,37 @@ public class UtilisateurService {
         this.repository = repository;
     }
 
-    public Utilisateur create(Utilisateur utilisateur) {
-        if (utilisateur == null || utilisateur.getUsername() == null || utilisateur.getUsername().isBlank()) {
+    public UtilisateurDTO create(UtilisateurDTO dto) {
+        if (dto == null || dto.username() == null || dto.username().isBlank()) {
             throw new BadRequestException("Le nom d'utilisateur est obligatoire");
         }
+        Utilisateur utilisateur = UtilisateurMapper.toEntity(dto);
         utilisateur.setId(null);
-        return repository.save(utilisateur);
+        return UtilisateurMapper.toDTO(repository.save(utilisateur));
     }
 
-    public Utilisateur getById(Integer id){
-        return repository.findById(id).orElseThrow(() -> new NotFoundException("Utilisateur introuvable"));
+    public UtilisateurDTO getById(Integer id) {
+        Utilisateur utilisateur = repository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Utilisateur introuvable"));
+        return UtilisateurMapper.toDTO(utilisateur);
     }
 
-    public List<Utilisateur> getAll() {
-        return repository.findAll();
+    public List<UtilisateurDTO> getAll() {
+        return repository.findAll().stream()
+                .map(UtilisateurMapper::toDTO)
+                .toList();
     }
 
-    public Utilisateur update(Integer id, Utilisateur utilisateur) {
-        if (utilisateur == null || utilisateur.getUsername() == null || utilisateur.getUsername().isBlank()) {
+    public UtilisateurDTO update(Integer id, UtilisateurDTO dto) {
+        if (dto == null || dto.username() == null || dto.username().isBlank()) {
             throw new BadRequestException("Le nom d'utilisateur est obligatoire");
         }
         if (!repository.existsById(id)) {
             throw new NotFoundException("Utilisateur introuvable avec l'id : " + id);
         }
+        Utilisateur utilisateur = UtilisateurMapper.toEntity(dto);
         utilisateur.setId(id);
-        return repository.save(utilisateur);
+        return UtilisateurMapper.toDTO(repository.save(utilisateur));
     }
 
     public void delete(Integer id) {
